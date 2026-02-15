@@ -73,7 +73,8 @@ function App() {
   const fetchLeads = async () => {
     try {
       const data = await getDocs(leadsCollection);
-      setLeads(data.docs.map(doc => ({ id: doc.id, ...(doc.data() as Lead) })));
+      setLeads(data.docs.map(doc => ({ ...doc.data() as Lead, id: doc.id })));
+
     } catch (err) {
       console.error(err);
     }
